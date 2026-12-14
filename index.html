@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PMI Newsletter</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: #f4f4f7;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #111111;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background-color: #ffffff;
+    }
+    .banner img {
+      display: block;
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+    }
+    .topbar {
+      background-color: #4f17a7;
+      color: #ffffff;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    .topbar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .social-links {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .social-links img {
+      height: 24px;
+      width: auto;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+    .content {
+      padding: 16px;
+    }
+    .date {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      background-color: #4f17a7;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 7px 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .item {
+      margin-bottom: 16px;
+    }
+    .item h3 {
+      margin: 0 0 2px;
+      font-size: 16px;
+      color: #00508f;
+    }
+    .author {
+      display: block;
+      font-style: italic;
+      font-size: 13px;
+      color: #555555;
+      margin-bottom: 6px;
+    }
+    .thumb-right {
+      float: right;
+      width: 50px;
+      height: auto;
+      margin: 0 0 8px 12px;
+    }
+    a {
+      color: #2aace3;
+    }
+    a:hover {
+      color: #b45309;
+    }
+    .divider {
+      text-align: center;
+      color: #a89891;
+      font-size: 12px;
+      margin: 18px 0;
+    }
+    .pmi-img-frame {
+    max-width: 100%;
+    background-color: #4f17a7;
+    background-image: linear-gradient(135deg, #4f17a7 0%, #2aace3 100%);
+  }
+  .pmi-img-cell {
+    padding: 10px;
+    line-height: 0;
+  }
+  .pmi-img-el {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 0;
+  }
+  .pmi-list-title {
+    margin: 0 0 6px 0;
+  }
+  .pmi-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .pmi-list-item {
+    margin: 0 0 4px 0;
+  }
+  .pmi-list-item:last-child {
+    margin-bottom: 0;
+  }
+  .pmi-sq-purple {
+    color: #4f17a7;
+    font-weight: bold;
+    margin-right: 6px;
+  }
+  .pmi-sq-blue {
+    color: #2aace3;
+    font-weight: bold;
+    margin-right: 6px;
+  }
+  .pmi-link-amber {
+    color: #d97706;
+    font-weight: bold;
+    text-decoration: underline;
+  }
+  .pmi-link-amber:hover {
+    color: #b45309;
+    text-decoration: none;
+  }
+  .thumb-right {
+    float: right;
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    margin: 0 0 8px 12px;
+    border: 0;
+  }
+    .thumb-right-book {
+    float: right;
+    width: 50px;
+    height: auto;
+    object-fit: cover;
+    margin: 0 0 8px 12px;
+    border: 0;
+  }
+  .item-pmi-org {
+    background-color: #f4f0fb;
+    border-left: 4px solid #4f17a7;
+    padding: 12px 14px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .pmi-badge {
+    display: inline-block;
+    background-color: #4f17a7;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .pmi-title-no-link {
+    color: #2aace3;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  .pmi-icon-list {
+  vertical-align: middle;
+  margin-right: 6px;
+  }
+  .pmi-footer {
+    background-color: #262238;
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .pmi-footer-top {
+    background-color: #4f17a7;
+    padding: 14px 16px;
+  }
+  .pmi-footer-title {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+  .pmi-footer-links {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #e9e2f8;
+  }
+  .pmi-footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .pmi-footer-links a:hover {
+    color: #f59e0b;
+    text-decoration: underline;
+  }
+  .pmi-footer-sep {
+    color: #2aace3;
+    font-weight: bold;
+    padding: 0 6px;
+  }
+  .pmi-footer-bottom {
+    padding: 16px;
+    color: #d6d3e0;
+  }
+  .pmi-footer-bottom a {
+    color: #2aace3;
+    text-decoration: none;
+  }
+  .pmi-footer-bottom a:hover {
+    color: #f59e0b;
+    text-decoration: underline;
+  }
+  .pmi-footer-social img {
+    height: 22px;
+    width: auto;
+    vertical-align: middle;
+    margin-left: 6px;
+    border: 0;
+  }
+  .pmi-footer-note {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #3c3654;
+    font-size: 11px;
+    color: #a9a4bc;
+  }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse: collapse;">
+  <tr>
+    <td style="padding: 12px 16px; background-color: #ffffff;">
+      <img src="logo.png" alt="PMI Budapest Hírlevél" width="180" style="display: block; width: 180px; max-width: 100%; height: auto; border: 0;" />
+    </td>
+  </tr>
+  <tr>
+    <td height="5" style="height: 5px; line-height: 5px; font-size: 0; background-color: #4f17a7; background-image: linear-gradient(90deg, #4f17a7 0%, #9b2c6b 55%, #d97706 100%);">&nbsp;</td>
+  </tr>
+</table>
+
+    <div class="content">
+      <div class="date">2026, December 15.</div>
+      <p>
+        Mozgalmas heteken vagyunk túl, és az év vége felé közeledve sem lassítunk! Szakmai események, inspiráló mentor–menteetalálkozó, önkénteseink ünneplése és egy aktuális Lunch & Learn webinár is szerepelt az elmúlt időszak programjai között. 
+
+És már a jövőre is tekintünk! 2027 új lehetőségeket tartogat, többek között az Óbudai Egyetemmel közösen induló képzésünket, amely kiváló alkalmat kínál a szakmai tudás bővítésére. 
+
+Tarts velünk néhány percre, és olvasd el legfrissebb hírlevelünket! 
+      </p>
+      <div class="divider">*******</div>
+    </div>
+
+    <div class="section-title">Visszatekintő</div>
+    <div class="content">
+      <div class="item">
+        <h3>PM PUB - Felelős AI használat: A jogszabályi megfeleléstől az üzleti értékekig</h3>
+        <span class="author">Előadó: Dr. Kopasz János a Taylor Wessing IT, Data & Cyber vezetője</span>
+        <p>
+          Ma már mindenki használ AI-t. De valóban jól és megfelelően használjuk? Mennyire vagyunk körültekintőek? Figyelembe vesszük a vonatkozó előírásokat? Egyáltalán tudjuk, hogy mit lehet, érdemes és mit nem AI-jal megoldani?  
+          <br><br>
+          Az est során értékes betekintést nyerhettünk a mesterséges intelligencia folyamatosan változó szabályozási környezetébe és annak gyakorlati hatásaiba. 
+          <br><br>
+          A legfontosabb tanulságok között szerepelt az AI lehetőségeinek és korlátainak megértése, a nemzetközi szabályozások közötti különbségek, valamint a kockázatkezelés és az adatvédelem jelentősége. Kiemelt figyelmet kapott a felelős AI-használat, az emberi felügyelet és a folyamatos képzés szerepe. 
+          <br><br>
+          Az est legfontosabb üzenete: a szabályozási megfelelés nem csupán kötelezettség, hanem versenyelőny is lehet, ezért már a projekttervezés és a döntéshozatal során figyelembe kell venni. 
+        </p>
+      </div>
+
+<div style="border-top: 1px solid #e2dcf0; font-size: 0; line-height: 0; margin: 18px 0;">&nbsp;</div>
+      
+      <div class="item">
+        <h3>Mentor–mentee esttel zártuk az idei mentorprogramunkat </h3>
+        <span class="author">Esemény dátuma: 2026.11.30.</span>
+        <p>
+          November 30-án egy kellemes hangulatú közös vacsorával zártuk a PMI Budapest, Magyar Tagozat több éve sikeresen működő mentorprogramjának idei évadát.  
+          <br>
+          <table role="presentation" cellspacing="0" cellpadding="0" border="0" class="pmi-img-frame">
+            <tr>
+              <td class="pmi-img-cell">
+                <img src="1.png" alt="" class="pmi-img-el" />
+              </td>
+            </tr>
+          </table>
+          <br>
+          A mentorprogram ismét bizonyította, hogy a szakmai tudás átadásán túl a személyes fejlődésnek is fontos terepe. A résztvevők kommunikációs, együttműködési és problémamegoldó készségeikben egyaránt fejlődtek, miközben értékes, hosszú távú kapcsolatokat építettek. 
+          <br><br>
+          A legfontosabb tanulságok között szerepelt az AI lehetőségeinek és korlátainak megértése, a nemzetközi szabályozások közötti különbségek, valamint a kockázatkezelés és az adatvédelem jelentősége. Kiemelt figyelmet kapott a felelős AI-használat, az emberi felügyelet és a folyamatos képzés szerepe. 
+          <br><br>
+          A programot közös záróvacsorával ünnepeltük, ahol felidéztük az elmúlt hónapok élményeit és sikereit. 
+        <br><br>
+        <strong>Köszönjük mentoraink és mentee-jeink elkötelezettségét és aktív részvételét!</strong>
+        </p>
+      </div>
+
+<div style="border-top: 1px solid #e2dcf0; font-size: 0; line-height: 0; margin: 18px 0;">&nbsp;</div>
+
+      <div class="item">
+        <h3>Önkéntes est</h3>
+        <span class="author">Önkéntesek Nemzetközi Napja</span>
+        <p>
+
+          <strong>Az önkénteseket ünnepeltük! </strong>
+          <br><br>
+          December 5-e az Önkéntesek Nemzetközi Napja, amelynek alkalmából december 3-án a PMI Budapest, Magyar Tagozat és a Magyar Projektmenedzsment Szövetség (PMSZ) közösen köszöntötte önkénteseit. 
+          <br>
+          <table role="presentation" cellspacing="0" cellpadding="0" border="0" class="pmi-img-frame">
+            <tr>
+              <td class="pmi-img-cell">
+                <img src="2.png" alt="" class="pmi-img-el" />
+              </td>
+            </tr>
+          </table>
+          <br>
+          Ez az este azokról a projektmenedzser és üzleti elemző kollégáinkról szólt, akik munkahelyi és családi elfoglaltságaik mellett is időt és energiát fordítanak arra, hogy tudásukkal, tapasztalatukkal és lelkesedésükkel építsék szakmai közösségünket. 
+          <br><br>
+          Nekik is köszönhetjük rendezvényeinket, szakmai programjainkat, kiadványainkat és közösségünk folyamatos fejlődését.  
+          <br><br>
+          Hagyományainkhoz híven idén is átadtuk Az Év Önkéntese díjat, amelyet ebben az évben Miterli Bernadett vehetett át. 
+          <br><br>
+          <table role="presentation" cellspacing="0" cellpadding="0" border="0" class="pmi-img-frame">
+            <tr>
+              <td class="pmi-img-cell">
+                <img src="3.png" alt="" class="pmi-img-el" />
+              </td>
+            </tr>
+          </table>
+        <br>
+        Bár munkája során ritkán kerül reflektorfénybe, munkájának eredményével nap mint nap találkozhattok. Kommunikációs csapatunk tagjaként kiemelkedő munkájának is köszönhető, hogy közösségi médiafelületeinken folyamatosan értesülhettek eseményeinkről, programjainkról és szakmai kezdeményezéseinkről. 
+         <br><br>
+         Szívből gratulálunk a megérdemelt elismeréshez! <br><br>
+        <strong>Köszönjük minden önkéntesünk egész éves munkáját, lelkesedését és elkötelezettségét! </strong>
+        </p>
+      </div>
+
+      <div class="divider">*******</div>
+    </div>
+
+     <div class="section-title">Aktualitások</div>
+    <div class="content">
+      <div class="item">
+        <h3>Szakirányú továbbképzés - Termék- és agilis projektmenedzsment</h3>
+        <span class="author">Képzési idő: három félév, amely elméleti és gyakorlati elemekre épül</span>
+        <p>
+          <strong>A PMI Budapest az Óbudai Egyetem Keleti Károly Gazdasági Karával együttműködve</strong> szervezetünk három féléves, elméleti és gyakorlati elemekre épülő szakirányú továbbképzést indít: Termék- és agilis projektmenedzsment. Külön öröm számunkra, hogy tagságunk kilenc szakembere is aktívan részt vesz az oktatásban, értékes gyakorlati tapasztalataival gazdagítva a tananyagot. Ennek köszönhetően a résztvevők nemcsak elméleti ismereteket szerezhetnek, hanem olyan naprakész, a valós szakmai kihívásokra épülő tudást is, amelyet közvetlenül hasznosíthatnak mindennapi munkájuk során.  
+          <br>
+          <p class="pmi-list-title"><strong>Amivel gazdagodhatsz:</strong></p>
+          <ul class="pmi-list">
+            <li class="pmi-list-item"><span class="pmi-sq-purple">&#9632;</span>Agilis módszertanok: Scrum, Kanban</li>
+            <li class="pmi-list-item"><span class="pmi-sq-blue">&#9632;</span>Hagyományos és hibrid projektvezetés</li>
+            <li class="pmi-list-item"><span class="pmi-sq-purple">&#9632;</span>Termék- és lean menedzsment</li>
+            <li class="pmi-list-item"><span class="pmi-sq-blue">&#9632;</span>Innováció és termékfejlesztés</li>
+            <li class="pmi-list-item"><span class="pmi-sq-purple">&#9632;</span>Kockázat- és stakeholder-menedzsment</li>
+          </ul>
+          <br>
+          <p class="pmi-list-title"><strong>Kinek ajánljuk?</strong></p>
+          <ul class="pmi-list">
+            <li class="pmi-list-item"><span class="pmi-sq-purple">&#9632;</span>Ha már projekteken dolgozol, és fejlődnél.</li>
+            <li class="pmi-list-item"><span class="pmi-sq-blue">&#9632;</span>Ha projektmenedzseri vagy termékmenedzseri karrierre készülsz.</li>
+            <li class="pmi-list-item"><span class="pmi-sq-purple">&#9632;</span>Ha pályakezdőként keresed a szakmai utadat.</li>
+            <li class="pmi-list-item"><span class="pmi-sq-blue">&#9632;</span>Ha diplomásként új területen próbálnád ki magad.</li>
+          </ul>
+          <br>
+          <p class="pmi-list-title">
+  További részletek a képzésről az alábbi linken érhetők el:
+  <a href="https://kgk.uni-obuda.hu/termek-es-agilis-projektmenedzsment-szakiranyu-tovabbkepzes/" target="_blank" class="pmi-link-amber">https://kgk.uni-obuda.hu/termek-es-agilis-projektmenedzsment-szakiranyu-tovabbkepzes/ </a>
+</p>
+        </p>
+      </div>
+
+      <div class="divider">*******</div>
+    </div>
+
+    <div class="section-title">Blogbejegyzések</div>
+<div class="content">
+  <div class="item">
+    <img src="4.png" alt="Illustration" class="thumb-right" />
+    <a href="https://pmi.hu/blog/a-projektmenedzsment-szakmai-kihivsai-2027-ben-ii-resz-23951" target="_blank"><strong>A projektmenedzsment szakmai kihívásai 2027-ben (II. rész)</strong></a>
+    <span class="author">Szerző: Dede György</span>
+    <p>
+      A cikk a 2027-es projektmenedzsment-kihívások között kiemeli a kompetenciahiány kezelését, a projektméretre szabott lean governance-t, a kiberbiztonság beépítését a kockázatok közé, valamint a gyorsabb portfóliószintű prioritáskezelést. Ahogy az MI átveszi az adminisztrációt, a projektvezető szerepe az értékteremtés, a döntésfacilitálás és az érdekellentétek feloldása felé tolódik el.
+    </p>
+  </div>
+
+<div style="border-top: 1px solid #e2dcf0; font-size: 0; line-height: 0; margin: 18px 0;">&nbsp;</div>
+
+  <div class="item">
+    <img src="5.png" alt="Illustration" class="thumb-right" />
+    <a href="https://pmi.hu/blog/a-projektmenedzsment-szakmai-kihivsai-2027-ben-i-resz-23929" target="_blank"><strong>A projektmenedzsment szakmai kihívásai 2027-ben (I. rész)</strong></a>
+    <span class="author">Szerző: Dede György</span>
+    <p>
+      A bejegyzés 2027 legfontosabb projektmenedzsment-kihívásai közül az MI tudatos beépítését, a folyamatos bizonytalanság kezelését, a hibrid csapatok vezetését, a stratégiai értékteremtést és az ESG-követelményeket emeli ki. A projektvezető szerepe így a puszta riportolástól a komplexitás kezelése, az emberi döntések támogatása és a valós üzleti érték biztosítása felé mozdul el.
+    </p>
+  </div>
+
+<div style="border-top: 1px solid #e2dcf0; font-size: 0; line-height: 0; margin: 18px 0;">&nbsp;</div>
+
+  <div class="item">
+    <img src="6.png" alt="Illustration" class="thumb-right" />
+    <a href="https://pmi.hu/blog/mit-ad-az-ertekteremtesi-szemlelet-olyan-kornyezetekben-ahol-meg-az-alapok-is-hinyoznak-23511" target="_blank"><strong>Mit ad az értékteremtési szemlélet olyan környezetekben, ahol még az alapok is hiányoznak?</strong></a>
+    <span class="author">Szerző: Szabad Szabina, PMP</span>
+    <p>
+      A cikk arra mutat rá, hogy alacsony projektmenedzsment-érettségű környezetben az adminisztrációs folyamatok erőltetése helyett az értékteremtésre fókuszálva érthetőbbé és elfogadottabbá válik, miért érdemes egyáltalán elvégezni a munkát. Ha a csapat az eredményekre koncentrál, a strukturáltabb működés és a módszertani alapok már belső igényként, nem pedig külső kényszerként jelennek meg.
+    </p>
+  </div>
+
+<div style="border-top: 1px solid #e2dcf0; font-size: 0; line-height: 0; margin: 18px 0;">&nbsp;</div>
+
+  <div class="item item-pmi-org">
+    <img src="7.png" alt="Illustration" class="thumb-right" />
+    <span class="pmi-badge">PMI.org &bull; Angol nyelvű</span><br />
+    <a href="https://www.pmi.org/blog/psychological-safety-at-work" target="_blank"><strong>Pszichológiai biztonság a munkahelyen: Miért számít az üzleti teljesítmény szempontjából?</strong></a>
+    <span class="author">Szerző: Denise Jarvie, PMI-ACP, PMP</span>
+    <p style="margin-bottom:0;">
+      A cikk arra hívja fel a figyelmet, hogy a pszichológiai biztonság hiánya rejtett kockázatokhoz, kiégéshez és „zöld” státuszriportok melletti valós csúszásokhoz vezethet, mert a munkához legközelebb állók nem mernek időben szólni. A fenntartható teljesítményhez és az alkalmazkodóképességhez egyszerre van szükség arra, hogy a csapattagok hibázzanak és kérdezzenek, miközben az elszámoltathatóság is megmarad.
+    </p>
+  </div>
+  <div class="divider">*******</div>
+</div>
+
+
+    <div class="section-title">Könyvsarok</div>
+    <div class="content">
+
+  <div class="item">
+    <img src="8.png" alt="Illustration" class="thumb-right-book" />
+    <span class="pmi-title-no-link"><strong>Az elégedett haladás – Amikor az innováció valódi értékké válik</strong></span>
+    <span class="author">Szerző: Dudás Dezső</span>
+    <p>
+      A több évtizedes projektvezetői, vezetői és tanácsadói tapasztalatra épülő könyv olyan izgalmas példákon keresztül, mint a Concorde repülőgép vagy a Nespresso sikertörténete, mutatja be, hogyan válhat egy innovatív ötlet mérhető üzleti eredménnyé, és miért nem mindig azonos a siker a valódi értékteremtéssel.
+      <br><br>
+       <strong>A könyv megvásárolható:</strong>
+  <a href="https://books.cinepromatica.com/" target="_blank" class="pmi-link-amber">https://books.cinepromatica.com/ </a>
+    </p>
+  </div>
+
+<div style="border-top: 1px solid #e2dcf0; font-size: 0; line-height: 0; margin: 18px 0;">&nbsp;</div>
+
+  <div class="item item-pmi-org">
+    <img src="9.png" alt="Illustration" class="thumb-right-book" />
+    <span class="pmi-badge">Tudás a fa alá</span><br />
+    <a href="https://www.pmi.org/blog/psychological-safety-at-work" target="_blank"><strong>Az üzleti elemzés gyakorlata: Módszertani útmutató</strong></a>
+    <span class="author">Már Magyar nyelven is elérhető!</span>
+    <p style="margin-bottom:0;">
+      🎄 Lepd meg vele egy kollégádat, ajándékozd a csapatodnak, vagy szerezd be magadnak karácsonyra! <strong>Most kedvezményesen is meg tudod vásárolni!</strong>
+      <br><br>
+      A cikk arra hívja fel a figyelmet, hogy a pszichológiai biztonság hiánya rejtett kockázatokhoz, kiégéshez és „zöld” státuszriportok melletti valós csúszásokhoz vezethet, mert a munkához legközelebb állók nem mernek időben szólni. A fenntartható teljesítményhez és az alkalmazkodóképességhez egyszerre van szükség arra, hogy a csapattagok hibázzanak és kérdezzenek, miközben az elszámoltathatóság is megmarad.
+
+      <br><br>
+       A könyv megvásárolható:
+  <a href="https://pmi.hu/ba-guide-promotion" target="_blank" class="pmi-link-amber">https://pmi.hu/ba-guide-promotion </a>
+  <br>
+  Használd a kedvezményes kuponkódot a vásárláshoz! <br>
+  <strong>Kuponkód:</strong>
+  <span class="pmi-badge">BAGUIDE.10</span><br />
+    </p>
+  </div>
+
+
+      <div class="divider">*******</div>
+    </div>
+
+ <div class="section-title">Hírek</div>
+    <div class="content">
+      <div class="item">
+        <p>
+          <span class="pmi-badge">EXTRA EARLY BIRD</span>
+          <a href="<br>" target="_blank"><strong>PM JAM 2027</strong></a>
+          <br />
+          <br />
+          Felfedeztél egy AI-eszközt, amivel a projekteid szárnyalni kezdtek? Kitaláltál egy AI-, vagy más technológiaalapú módszert, amivel egyszerűbbé és stresszmentesebbé vált a projektvezetői életed?
+          <br><br>
+          Ne tartsd magadban! Oszd meg a tapasztalataidat a <strong>PMI JAM 2027</strong> közönségével, és inspirálj más projektvezetőket is!
+          <br><br>
+          Inkább hallgatóságént csatlakoznál, és új ötletekkel, inspirációval gazdagodnál? - Erre is van lehetőség!
+          <br><br>
+          <strong>2026. december 31.-ig EXTRA EARLY BIRD kedvezmény!</strong>
+          <br><br>
+          <strong>Időpont: </strong> 2027. március 9.<br>
+          <strong>Helyszín: </strong> UP Rendezvénytér (1042 Budapest, Szent István tér 13-14.)
+          <br><br>
+          PMI-tagként ráadásul további kedvezményben részesülhetsz! A kuponkódot keresd a PMI hírlevelében, vagy kérd az info@pmi.hu e-mail címen.
+
+          <br><br>
+          <strong>A szabadkártya és a jegyvásárlás részleteit keresd a PM JAM oldalán: </strong>
+          <a href="www.pmjam.hu" target="_blank" class="pmi-link-amber">https://pmjam.hu/ </a>
+        </p>
+      </div>
+      <div class="divider">*******</div>
+    </div>
+
+    <div class="section-title">Oktatás - Minősítés</div>
+    <div class="content">
+      <div class="item">
+        <p>
+          <img src="book.png" alt="Illustration" class="pmi-icon-list" />
+          <a href="https://pmi.hu/apply-for-a-certification" target="_blank"><strong>PMI Vizsgára felkészülés változásai</strong></a><br />
+          2026. december 1-jétől új részvételi feltételek lépnek életbe az oktató által vezetett, élő PMP-képzésekre vonatkozóan.
+        </p>
+      </div>
+      <div class="divider">*******</div>
+    </div>
+
+    <div class="section-title">Felhívások</div>
+    <div class="content">
+      <div class="item">
+        <p>
+          <img src="member.png" alt="Illustration" class="pmi-icon-list" />
+          <a href="https://pmi.hu/become-a-member" target="_blank"><strong>Legyél te is tag! Csatlakozz a szakmai közösségünkhöz!</strong></a><br />
+          Csatlakozzon társaihoz egy helyi PMI tagozaton, vagy az online PMI közösségen keresztül, hogy építse hálózatát, és lépést tartson az iparág fejlődésével.
+        </p>
+        <p class="pmi-list-title"><strong>Előnyök</strong></p>
+          <ul class="pmi-list">
+            <li class="pmi-list-item"><span class="pmi-sq-purple">&#9632;</span>Nyomon tudja követni a mindenkori tanúsítási állapotát a <strong>myPMI</strong> segítségével.</li>
+            <li class="pmi-list-item"><span class="pmi-sq-blue">&#9632;</span>PMI tagként gyorsan, egyszerűen és további költségek nélkül szerezheti meg a PDU-kat.</li>
+            <li class="pmi-list-item"><span class="pmi-sq-purple">&#9632;</span>Releváns munkalehetőségek felfedezése.</li>
+          </ul>
+          <br>
+          <strong>Fedezze fel a lehetőségeket - </strong>
+  <a href="https://pmi.hu/become-a-member" target="_blank" class="pmi-link-amber">https://pmi.hu/become-a-member </a>
+  <br>
+      </div>
+
+<div style="border-top: 1px solid #e2dcf0; font-size: 0; line-height: 0; margin: 18px 0;">&nbsp;</div>
+
+      <div class="item">
+        <p>
+          <img src="blog.png" alt="Illustration" class="pmi-icon-list" />
+          <a href="https://pmi.hu/become-a-member" target="_blank"><strong>Vezess Te is blogot!</strong></a><br />
+          Lehetőséget kínálunk az alkotni vágyóknak a <strong>PMI.hu - Blog</strong> oldalunkon.
+          <br>
+          Ossza meg Ön is a szakmai közösséggel a gondolatait és ismereteit.
+        </p>
+
+        <br>
+        <strong>Írjon nekünk a részletekkel kapcsolatban:</strong>
+        blog@pmi.hu<br />
+      </div>
+      <div class="divider">*******</div>
+    </div>
+
+
+
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" class="pmi-footer">
+  <tr>
+    <td class="pmi-footer-top">
+      <p class="pmi-footer-title">PMI Budapest, Magyar Tagozat</p>
+      <div class="pmi-footer-links">
+        <a href="https://pmi.hu/" target="_blank">Főoldal</a>
+        <span class="pmi-footer-sep">&#9632;</span>
+        <a href="https://pmi.hu/blog" target="_blank">Blog</a>
+        <span class="pmi-footer-sep">&#9632;</span>
+        <a href="https://pmi.hu/become-a-member" target="_blank">Tagság</a>
+        <span class="pmi-footer-sep">&#9632;</span>
+        <a href="https://pmi.hu/apply-for-a-certification" target="_blank">Minősítések</a>
+        <span class="pmi-footer-sep">&#9632;</span>
+        <a href="https://pmi.hu/contact" target="_blank">Kapcsolat</a>
+      </div>
+    </td>
+  </tr>
+  <tr>
+    <td class="pmi-footer-bottom">
+      <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+        <tr>
+          <td valign="top">
+            <strong>Kapcsolat:</strong> <a href="mailto:info@pmi.hu">info@pmi.hu</a><br>
+            <strong>Blog:</strong> <a href="mailto:blog@pmi.hu">blog@pmi.hu</a>
+          </td>
+          <td valign="top" align="right" class="pmi-footer-social">
+            <a href="https://www.linkedin.com/company/pmi-budapest-hungarian-chapter/" target="_blank" title="LinkedIn">
+              LinkedIn
+            </a><span style="color: #2aace3; font-weight: bold; padding: 0 6px;">&#9632;</span>
+            <a href="https://www.facebook.com/PMI.Budapest" target="_blank" title="Facebook">
+              Facebook
+            </a><span style="color: #2aace3; font-weight: bold; padding: 0 6px;">&#9632;</span>
+            <a href="https://www.instagram.com/pmibudapest/" target="_blank" title="Instagram">
+              Instagram
+            </a><span style="color: #2aace3; font-weight: bold; padding: 0 6px;">&#9632;</span>
+            <a href="https://www.youtube.com/channel/UCmBHgb9JTkU8SSaLCEAmotg/featured?view_as=subscriber" target="_blank" title="YouTube">YouTube
+            </a>
+
+          </td>
+        </tr>
+      </table>
+
+      <div class="pmi-footer-note">
+        Copyright (C) 2003-2026 PMI Budapest, Magyar Tagozat. Minden jog fenntartva.<br>
+        Levelezési címünk: PMI Budapest, Hungarian Chapter - Izabella utca 68/B. A Ih. Fsz/5.
+        <br>
+        Ezt a hírlevelet azért kapja, mert hozzájárulását adta a pmi.hu oldalon.<br />
+        <a href="https://pmi.hu/privacy-policy" target="_blank">Adatvédelmi irányelvek</a>
+        <span class="pmi-footer-sep">&#9632;</span>
+        <a href="https://pmi.hu/terms-of-use" target="_blank">Felhasználási feltételek</a>
+        <span class="pmi-footer-sep">&#9632;</span>
+        <a href="" target="_blank">Hírlevél leiratkozás</a>
+      </div>
+    </td>
+  </tr>
+</div>
+</table>
+</body>
+</html>
